@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {studyModel} from './cinematic-assets.js';
+import {studyModel} from './cinematic-assets.js?v=21';
 import {SURFACES,DROP_HEIGHT,JUMP_SPEED,WEIGH_MASS,PAIR_MASSES,weight,outcome,heightAt} from './surface-physics.js?v=06';
 export function createSurfaceLab(texture){
  const group=new THREE.Group(),stations=[],size=.85;
@@ -13,7 +13,7 @@ export function createSurfaceLab(texture){
  // Real-sized laboratory framing, window and lit work benches.
  const walls=new THREE.Group();group.add(walls);const steel=new THREE.MeshStandardMaterial({color:0x47535c,metalness:.68,roughness:.32}),glow=new THREE.MeshBasicMaterial({color:0x74dedf,toneMapped:false});
  function beam(w,h,d,x,y,z,m=steel){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);walls.add(o);return o}
- beam(12,.24,8,0,-.45,-.3);beam(12,.18,.3,0,4.85,-1.8);for(const x of [-5.8,-3.05,0,3.05,5.8]){beam(.14,5,.22,x,2.2,-1.9);beam(.065,4.3,.09,x,2.2,-1.74,glow)}beam(12,.16,.24,0,.1,-1.9);for(const x of [-5.4,5.4]){beam(.2,4.8,4,x,2,-.6);beam(.045,.05,4.0,x,4.4,-.6,glow)}
+ beam(12,.24,8,0,-.45,-.3);const inset=new THREE.MeshStandardMaterial({color:0x202d39,metalness:.55,roughness:.42}),trim=new THREE.MeshStandardMaterial({color:0x8595a1,metalness:.8,roughness:.28});for(let i=0;i<7;i++){beam(1.56,.035,3.18,(i-3)*1.61,-.29,-2.5,inset);beam(.035,.042,3.18,(i-3)*1.61+.79,-.267,-2.5,trim)}beam(12,.18,.3,0,4.85,-1.8);for(const x of [-5.8,-3.05,0,3.05,5.8]){beam(.14,5,.22,x,2.2,-1.9);beam(.065,4.3,.09,x,2.2,-1.74,glow)}beam(12,.16,.24,0,.1,-1.9);for(const x of [-5.4,5.4]){beam(.2,4.8,4,x,2,-.6);beam(.045,.05,4.0,x,4.4,-.6,glow)}
  const banner=sign('GRAVITY / SURFACE LAB',7.7,.65);banner.mesh.position.set(0,4.95,-1.5);group.add(banner.mesh);
  const sun=new THREE.DirectionalLight(0xffeed9,3.2);sun.position.set(-4,8,5);group.add(sun);const fill=new THREE.DirectionalLight(0x95cfff,.8);fill.position.set(2,4,-6);group.add(fill);const accent=new THREE.MeshBasicMaterial({color:0x83c9d8,toneMapped:false});for(const x of [-4.7,4.7])beam(.04,.045,3.1,x,.01,0,accent);
  for(const [i,p] of SURFACES.entries()){
@@ -51,5 +51,5 @@ export function createSurfaceLab(texture){
  function release(ray){if(!held)return false;move(ray);const h=held;held=null;h.st.cube.material.emissive.setHex(0);render();return h.kind!=='weigh'||h.valid}
  function cancel(){if(held){held.st.cube.material.emissive.setHex(0);held=null;render()}}
  function state(){return {kind,status,time,detail,landed:[...landed],results:SURFACES.map(p=>({...p,...outcome(p.g,kind),height:heightAt(p.g,kind,time),force:weight(WEIGH_MASS,p.g),mass:WEIGH_MASS}))}}
- studyModel('nasa-apollo-lunar-module.glb',1.65).then(model=>{model.position.set(0,-.25,-3.65);model.rotation.y=-.55;group.add(model);group.userData.landerLoaded=true;document.body.dataset.lander='loaded'}).catch(e=>console.warn('Lunar module unavailable:',e.message));reset();group.visible=false;return {group,reset,start,tick,toggleDetail,state,setInstruction,setActions,action,grab,move,release,cancel,stations}
+ studyModel('nasa-apollo-lunar-module.glb',1.65).then(model=>{model.position.set(-.25,-.25,-3.65);model.rotation.y=-.55;group.add(model);group.userData.landerLoaded=true;document.body.dataset.lander='loaded'}).catch(e=>console.warn('Lunar module unavailable:',e.message));studyModel('nasa-ingenuity.glb',1.12).then(model=>{model.position.set(3.4,-.25,-3.45);model.rotation.y=-.38;group.add(model);document.body.dataset.ingenuity='loaded'}).catch(e=>console.warn('Ingenuity unavailable:',e.message));reset();group.visible=false;return {group,reset,start,tick,toggleDetail,state,setInstruction,setActions,action,grab,move,release,cancel,stations}
 }

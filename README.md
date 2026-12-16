@@ -63,3 +63,6 @@ Tools tab: ray-based grab/aim/release sets selected non-primary body's velocity,
 
 ## V1.2 Creative Physics
 Creative tab adds a single-star starting system, binary-star model and solar preset, drag/place on the orbital plane with circular tangential velocity, conceptual Newtonian potential grid, bounded cosmetic collision sparks and optional synthesized feedback. Sparks are not simulated fragments; inelastic merger physics unchanged. Reset and undo supported. APK workflow is manual-only until explicitly requested. No recorded VO included. Physical Quest testing pending.
+
+## V2.1 visual polish
+Added NASA Ingenuity Mars Helicopter original GLB (SHA 62dbbac41bed72d2300b036fcfe7be6994d12622): https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Ingenuity%20Mars%20Helicopter ; static exhibit, not scale or flight simulation. Added Solar System Scope Earth night map (CC BY 4.0 https://www.solarsystemscope.com/textures/), mirrored unmodified at https://github.com/Whitebee7/solarsystem/blob/main/textures/2k_earth_nightmap.jpg (SHA 863be2c70cbaaf1bf7b14dd3ab52486afd0d3abe). Night lights fade at the terminator; local PMREM environment provides reflections for metallic surfaces. No new public gameplay systems. Browser smoke checks include all five activities. APK workflow remains manual-only. Quest performance and visual acceptance pending.
