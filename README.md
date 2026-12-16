@@ -1,4 +1,4 @@
-# Gravity Lab V0.2 — Interactive orbital physics
+# Gravity Lab V0.3 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
 
@@ -19,3 +19,6 @@ PC mouse orbit / zoom, click body, space pause; VR Preview drag to look, WASD/QE
 
 ## V0.2
 Adds six scenarios including a Newtonian high-mass black-hole exercise, four scored missions (700 total points per session), fixed-reference potential grid, aim-and-release interaction, schematic collision effects, and adaptive close-encounter timestep limits. Launch mode holds the body at its original launch position and uses drag direction and length to set velocity, not measured hand-throw physics. The black-hole disk is illustrative, not general relativity or ray-traced lensing. A 10-solar-mass reference uses a Schwarzschild-radius contact approximation. Simulation slows when the step/time budget is exceeded; it is not a precision research integrator. Field depth is compressed potential, not literal spacetime curvature. Desktop interaction, VR Preview menu, collision effect, real mission completion, and physics tests passed. Physical headset tests remain outstanding.
+
+## V0.3 — Guided missions
+The default experience is a four-stage campaign. Select one of three speeds, inspect the dashed approximate two-body trajectory, launch, observe for four real seconds and receive feedback. Incorrect attempts can be retried; each mission awards points once per campaign. The advanced sandbox is separate and preserves the original simulation tools. Added procedural observation deck rings and shared guided XR panel. Actual PC/VR Preview interaction tests passed, and all 12 choices were verified by physics tests. The observations are brief educational classifications, not long-term stability proofs. The deck is stylized rather than a measured spacecraft interior. No new VO or external assets; physical Quest tests remain outstanding.
