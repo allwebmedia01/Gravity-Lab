@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import {createJourney,STATIONS,cueKey,createNarrator} from '../web-preview/discovery-journey.js';
+const j=createJourney();assert.equal(j.count(),0);assert.equal(j.next(),'drop');assert.equal(j.complete('invalid'),false);assert.equal(j.complete('drop'),true);assert.equal(j.complete('drop'),false);assert.equal(j.next(),'jump');for(const s of STATIONS)j.complete(s.id);assert.equal(j.count(),6);assert.equal(j.next(),null);j.reset();assert.equal(j.count(),0);
+assert.equal(cueKey('surface','drop',0,'ready'),'surface.drop.intro');assert.equal(cueKey('kids',null,3,'result'),'orbit.3.result');assert.equal(cueKey('collision',null,0,'running'),'collision.observe');assert.equal(cueKey('detail',null,0,'ready'),null);
+let events=[],plays=0,pauses=0;const n=createNarrator({files:{a:'a.mp3'},emit:k=>events.push(k),makeAudio:()=>({play(){plays++},pause(){pauses++}})});n.update('a');n.update('a');n.update('b');n.update(null);assert.deepEqual(events,['a','b']);assert.equal(plays,1);assert.equal(pauses,1);console.log('Discovery progress and VO cues passed');

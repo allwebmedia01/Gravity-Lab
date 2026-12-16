@@ -21,7 +21,7 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v4
       - name: Test physics
-        run: node tests/gravity-test.mjs && node tests/experiment-test.mjs && node tests/campaign-test.mjs && node tests/kids-test.mjs && node tests/surface-test.mjs && node tests/weight-test.mjs
+        run: npm test && node --check web-preview/lab.js && node --check web-preview/discovery-center.js
       - name: Install Android build tools
         run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
       - name: Package offline content and build APK
@@ -41,12 +41,12 @@ jobs:
           (cd out && zip -q -0 -r base.apk assets)
           "$B/zipalign" -f 4 out/base.apk out/aligned.apk
           keytool -genkeypair -keystore out/test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Gravity Lab Test'
-          "$B/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/Gravity-Lab-Offline-V0.7.apk out/aligned.apk
-          "$B/apksigner" verify --verbose out/Gravity-Lab-Offline-V0.7.apk
-          "$B/aapt" dump badging out/Gravity-Lab-Offline-V0.7.apk
+          "$B/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/Gravity-Lab-Offline-V0.8.apk out/aligned.apk
+          "$B/apksigner" verify --verbose out/Gravity-Lab-Offline-V0.8.apk
+          "$B/aapt" dump badging out/Gravity-Lab-Offline-V0.8.apk
           python3 - <<'PY'
           import zipfile
-          with zipfile.ZipFile('out/Gravity-Lab-Offline-V0.7.apk') as z:
+          with zipfile.ZipFile('out/Gravity-Lab-Offline-V0.8.apk') as z:
               names=z.namelist()
               assert 'assets/web/index.html' in names
               assert 'assets/web/lab.js' in names
@@ -56,6 +56,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: Gravity-Lab-Offline-V0.7
-          path: out/Gravity-Lab-Offline-V0.7.apk
+          name: Gravity-Lab-Offline-V0.8
+          path: out/Gravity-Lab-Offline-V0.8.apk
           if-no-files-found: error

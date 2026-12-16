@@ -1,4 +1,4 @@
-# Gravity Discovery Center V0.7 — Interactive orbital physics
+# Gravity Discovery Center V0.8 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
 
@@ -34,3 +34,6 @@ Junior sets 5 and 6 share the three-station surface lab: weigh an identical 2 kg
 
 ## V0.7 — Discovery Center
 The entry scene is now a procedural 3D exhibition room with six directly selectable stations, plus Mission and Advanced modes. Surface activities provide in-scene controls and an optional details panel. Ray-based grab/release starts simultaneous ball or astronaut experiments; drag a 2 kg sample onto the weighing platform to compare weights. Junior orbit activities support direct velocity aiming as well as the original speed choices. A new two-asteroid activity uses the existing Newtonian solver and perfectly inelastic merge model (not fragmentation). All earlier surface and orbital activities remain available. Desktop browser tests exercised station selection, grabbing, weighing, orbit aiming and collision; VR Preview tested in-scene selection and controls. Physical headset and child usability testing remain pending. Geometry is stylized, not a scan of a real facility. No new narration or external art.
+
+## V0.8 — Discovery Tour
+Six station stamps earned only after an experiment finishes; replay never duplicates stamps. Free selection or guided next-unvisited station, session reset on completion, and simplified ready/observe/result controls on PC and XR. Extra experiments and advanced mode remain accessible. Progress is session-only. VO hooks dispatch `gravity:vo` once per phase transition; `VO_FILES` is empty by design. No narration is packaged or requested. Add local recordings in `web-preview/assets/vo/` and map cue keys to paths in `discovery-journey.js`. Physical Quest and child usability testing remain outstanding.
