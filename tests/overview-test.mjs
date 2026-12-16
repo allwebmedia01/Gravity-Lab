@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {PLANETS,OUTER_RADIUS,overviewPosition,overviewCamera} from '../web-preview/solar-overview-data.js';
+assert.equal(PLANETS.length,8);assert.equal(new Set(PLANETS.map(p=>p.id)).size,8);for(let i=0;i<PLANETS.length;i++){const p=PLANETS[i];assert.ok(p.radius>0&&p.radius<OUTER_RADIUS);if(i)assert.ok(p.radius>PLANETS[i-1].radius&&p.period>PLANETS[i-1].period);const a=overviewPosition(p,0),b=overviewPosition(p,p.period);assert.ok(Math.hypot(...a.map((v,j)=>v-b[j]))<1e-8)}for(const aspect of [.5,1,1.78]){const [x,y,z]=overviewCamera(aspect);assert.ok(y>0&&z>0&&Math.hypot(x,y,z)>OUTER_RADIUS)}assert.ok(overviewCamera(.5)[1]>overviewCamera(1.78)[1]);console.log('Solar overview orbital order and camera checks passed');

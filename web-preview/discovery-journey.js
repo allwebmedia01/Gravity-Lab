@@ -13,6 +13,7 @@ export function createJourney(){
  return {complete(id){if(!station(id)||done.has(id))return false;done.add(id);return true},has:id=>done.has(id),count:()=>done.size,next:()=>STATIONS.find(s=>!done.has(s.id))?.id??null,reset:()=>done.clear()};
 }
 export function cueKey(experience,kind,level,phase){
+ if(experience==='overview')return 'overview.welcome';
  if(experience==='hub')return 'hub.welcome';
  if(experience==='surface')return 'surface.'+kind+'.'+({ready:'intro',running:'observe',result:'result'})[phase];
  if(experience==='kids')return 'orbit.'+level+'.'+({choose:'intro',ready:'aim',observe:'observe',result:'result'})[phase];

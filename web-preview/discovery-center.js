@@ -33,7 +33,7 @@ export function createDiscoveryCenter(texture){
  const hit=new THREE.Mesh(new THREE.BoxGeometry(3.8,2.75,1.8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(0,1.04,.15);hit.userData.station=id;g.add(hit);targets.push(hit);lights.push({id,accent});
  }
  // Two in-world options, accessible without opening the floating menu.
- let tourSign;for(const [i,item] of [['tour','เริ่มสำรวจ','DISCOVERY TOUR'],['mission','ภารกิจท้าทาย','MISSION LAB'],['advanced','โหมดละเอียด','ADVANCED LAB']].entries()){const [id,title,sub]=item,sign=textMesh(title,sub,3.0,.66);sign.mesh.position.set((i-1)*3.3,.38,1.5);sign.mesh.userData.station=id;if(id==='tour')tourSign=sign;root.add(sign.mesh);targets.push(sign.mesh)}
+ let tourSign;for(const [i,item] of [['overview','ภาพรวมสุริยะ','SOLAR SYSTEM'],['tour','เริ่มสำรวจ','DISCOVERY TOUR'],['mission','ภารกิจท้าทาย','MISSION LAB'],['advanced','โหมดละเอียด','ADVANCED LAB']].entries()){const [id,title,sub]=item,sign=textMesh(title,sub,3.0,.66);sign.mesh.position.set((i-1.5)*3.3,.38,1.5);sign.mesh.userData.station=id;if(id==='tour')tourSign=sign;root.add(sign.mesh);targets.push(sign.mesh)}
  const l=new THREE.DirectionalLight(0xe2f7ff,2.4);l.position.set(0,8,8);root.add(l);const fill=new THREE.HemisphereLight(0x9ad4f0,0x435461,1.1);root.add(fill);
  root.visible=false;
  function pick(ray){root.updateWorldMatrix(true,true);return new THREE.Raycaster(ray.origin,ray.direction).intersectObjects(targets)[0]?.object.userData.station||null}
