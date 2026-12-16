@@ -1,0 +1,9 @@
+import * as THREE from './vendor/three.module.js';
+export function createSolarHUD(scene,canvas){
+ const c=canvas.getContext('2d'),tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(.37,.37),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));mesh.renderOrder=120;mesh.visible=false;scene.add(mesh);let last=-Infinity;
+ function hide(){canvas.hidden=true;mesh.visible=false}
+ function update(t,overview,head,xr,preview,visible){if(!visible){hide();return}canvas.hidden=xr&&!preview;mesh.visible=xr;
+ if(xr){const p=head.getWorldPosition(new THREE.Vector3()),q=head.getWorldQuaternion(new THREE.Quaternion());mesh.position.copy(p).add(new THREE.Vector3(-.62,-.4,-1.5).applyQuaternion(q));mesh.quaternion.copy(q)}
+ if(t-last<120)return;last=t;const player=overview.root.worldToLocal(head.getWorldPosition(new THREE.Vector3())),points=overview.mapData(),range=Math.max(14,...points.map(o=>Math.hypot(o.p[0],o.p[2])+1));const xy=(x,z)=>[128+x/range*99,130+z/range*99];c.clearRect(0,0,256,256);c.fillStyle='#081b2be8';c.beginPath();c.roundRect(3,3,250,250,18);c.fill();c.strokeStyle='#568d9e';c.lineWidth=2;c.stroke();c.fillStyle='#c4ece8';c.font='bold 17px Sarabun';c.fillText('SOLAR MAP',16,25);for(const r of [2.1,4.82,7.54,11.62]){c.strokeStyle='#527389';c.lineWidth=1;c.beginPath();c.arc(128,130,r/range*99,0,Math.PI*2);c.stroke()}for(const o of points){const [x,y]=xy(o.p[0],o.p[2]);c.fillStyle=o.id==='sun'?'#ffca70':o.id.startsWith('extra-')?'#d0a1ff':'#83c8ec';c.beginPath();c.arc(x,y,o.id==='sun'?6:3.5,0,Math.PI*2);c.fill()}const [px,py]=xy(player.x,player.z),x=Math.max(12,Math.min(244,px)),y=Math.max(32,Math.min(228,py));c.fillStyle='#7dffd7';c.beginPath();c.moveTo(x,y-7);c.lineTo(x-6,y+6);c.lineTo(x+6,y+6);c.closePath();c.fill();c.font='14px Sarabun';c.fillText('▲ ตำแหน่งคุณ',14,244);tex.needsUpdate=true}
+ return {update,hide};
+}
