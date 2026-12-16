@@ -1,4 +1,4 @@
-# Gravity Discovery Center V0.9 — Interactive orbital physics
+# Gravity Discovery Center V1.0 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
 
@@ -40,3 +40,6 @@ Six station stamps earned only after an experiment finishes; replay never duplic
 
 ## V0.9 — Solar Exploration
 Starts in an angled elevated view of a full eight-planet solar overview, with Earth’s Moon, local textures, animated circular paths and selectable bodies. Display sizes and distances deliberately compressed; approximate periods, not live positions or physical trajectories. The full Newtonian experiment engine remains separate. PC WASD/QE translate, Shift accelerates, mouse orbit/zoom, R resets view, M switches overview/labs. XR uses existing stick navigation at faster overview speed; right stick changes heading/pitch, B opens panel. The 3D experiment sign opens the existing center; select a planet for facts or related experiments. No new audio; `overview.welcome` cue available. Physical headset and browser visual acceptance still required.
+
+## V1.0 — Live Solar Experiment
+The overview switches to a live Newtonian N-body simulation at the first experiment, initialized at the visible circular phases. Change selected body mass (0.125–8× nominal), set relative tangential velocity (0, 0.5, 1 or 1.5× circular), add one illustrative asteroid, pause, undo up to 12 edits including elapsed simulation, or restore the original overview. Selected-body trajectory is drawn in gold, original circles remain faint references. Physical positions are mapped to compressed display radii, with an exaggerated near-Earth Moon separation; collisions use the original perfectly inelastic merge model. Not live ephemerides, no relativity, tides or atmospheric effects. Adaptive step and frame-budget caps may slow time. Quest left X/Y descend/ascend, PC Q/E vertical, R reset camera. New optional `overview.experiment.*` VO cues; no recorded audio. Browser/physical headset testing still required.
