@@ -1,7 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {DRACOLoader} from './vendor/DRACOLoader.js';
 import {clone} from './vendor/SkeletonUtils.js';
-const loader=new GLTFLoader(),cache=new Map();
+const draco=new DRACOLoader();draco.setDecoderPath(new URL('./vendor/draco/',import.meta.url).href);draco.setWorkerLimit(2);const loader=new GLTFLoader().setDRACOLoader(draco),cache=new Map();
 function asset(file){if(!cache.has(file))cache.set(file,loader.loadAsync('assets/'+file).then(g=>g.scene));return cache.get(file)}
 export async function studyModel(file,height){
  const original=await asset(file),model=clone(original),root=new THREE.Group();root.add(model);root.updateMatrixWorld(true);

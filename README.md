@@ -9,7 +9,7 @@ Visuals use actual NASA GLB astronaut and Apollo Lunar Module with procedural fa
 - NASA 3D Resources astronaut: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Astronaut (original GLB, SHA 20b576367f8cdc40e9688be24b269a0a74acbff7).
 - NASA 3D Resources Apollo Lunar Module: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Apollo%20Lunar%20Module (original GLB, SHA 74b7b99a60f9903a0592fd763ed14482204e24d9).
 - NASA asset usage: https://www.nasa.gov/nasa-brand-center/images-and-media/ . No NASA endorsement implied.
-- Existing NASA Deep Star Map and Bennu model retained. Three.js r187, MIT; bundled original GLTFLoader/BufferGeometryUtils/SkeletonUtils with relative import paths adapted.
+- Existing NASA Deep Star Map and Bennu model retained. Three.js r187, MIT; bundled original GLTFLoader/BufferGeometryUtils/SkeletonUtils and DRACOLoader with relative import paths adapted. Draco decoders bundled locally from the same release (Google Draco, Apache 2.0: https://github.com/google/draco/blob/main/LICENSE).
 
 ## Previous version reference
 # Gravity Discovery Center V1.2 — Interactive orbital physics
