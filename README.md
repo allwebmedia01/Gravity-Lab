@@ -1,0 +1,18 @@
+# Gravity Lab V0.1 — Interactive orbital physics
+
+Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
+
+## Run
+`npm test` runs the physics checks. `node server.cjs` starts http://localhost:8081/ . All runtime assets are local.
+Five scenarios: circular orbit mission, escape mission, Earth-Moon mission, binary stars, solar system sandbox. Select objects; adjust mass, tangential speed and distance; add/remove, pause, accelerate time, trails and net acceleration direction. Mission success after maintaining target orbital classification for 8 real seconds (not a full orbital stability proof). Dashed paused guide is an approximate two-body trajectory, not a prediction of the complete N-body system.
+
+Physics: Newtonian mutual gravity with velocity Verlet; AU/Julian year/solar mass; physical collision radius and perfectly inelastic merge (not a fragmentation model). Approximate initial orbital elements and illustrative phases, not live ephemerides. Close encounters use a numerical floor; finite step size limits accuracy. Render radii enlarged independently from physical radii, with the Earth/Moon physical size ratio in their dedicated scenario. No relativity, tides or atmospheric drag. Time acceleration capped by numerical step budget.
+
+PC mouse orbit / zoom, click body, space pause; VR Preview drag to look, WASD/QE move, IJKL turn, H panel. Quest WebXR rays select, left stick translate, right stick turn, B panel. Drag panel header with pointer or controller trigger. Actual headset not validated. Offline APK uses a loopback server on port 8766 and Meta Quest Browser, not native OpenXR; package com.allwebgroup.gravitylab.offline. CI uses a test signing key (uninstall old test APK if signatures differ). Use a persistent private signing key for production; do not commit it.
+
+## Credits
+- Planet textures Solar System Scope CC BY 4.0 https://www.solarsystemscope.com/textures/ (unmodified).
+- Star panorama NASA GSFC Scientific Visualization Studio Deep Star Maps.
+- Asteroid shape: NASA Asteroid 101955 Bennu STL, https://science.nasa.gov/3d-resources/asteroid-101955-bennu/ and https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Printing/Asteroid%20101955%20Bennu . The source mesh is retained; centered and normalized at runtime. The sandbox asteroid's mass/radius are illustrative, not Bennu's measured mass or dimensions. No NASA endorsement implied.
+- Sarabun OFL; Three.js MIT; solar atmosphere and XR navigation code from reference project.
+- Planetary data https://nssdc.gsfc.nasa.gov/planetary/factsheet/ . No new generated images or VO.
