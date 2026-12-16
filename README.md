@@ -1,4 +1,4 @@
-# Gravity Lab V0.1 — Interactive orbital physics
+# Gravity Lab V0.2 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
 
@@ -16,3 +16,6 @@ PC mouse orbit / zoom, click body, space pause; VR Preview drag to look, WASD/QE
 - Asteroid shape: NASA Asteroid 101955 Bennu STL, https://science.nasa.gov/3d-resources/asteroid-101955-bennu/ and https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Printing/Asteroid%20101955%20Bennu . The source mesh is retained; centered and normalized at runtime. The sandbox asteroid's mass/radius are illustrative, not Bennu's measured mass or dimensions. No NASA endorsement implied.
 - Sarabun OFL; Three.js MIT; solar atmosphere and XR navigation code from reference project.
 - Planetary data https://nssdc.gsfc.nasa.gov/planetary/factsheet/ . No new generated images or VO.
+
+## V0.2
+Adds six scenarios including a Newtonian high-mass black-hole exercise, four scored missions (700 total points per session), fixed-reference potential grid, aim-and-release interaction, schematic collision effects, and adaptive close-encounter timestep limits. Launch mode holds the body at its original launch position and uses drag direction and length to set velocity, not measured hand-throw physics. The black-hole disk is illustrative, not general relativity or ray-traced lensing. A 10-solar-mass reference uses a Schwarzschild-radius contact approximation. Simulation slows when the step/time budget is exceeded; it is not a precision research integrator. Field depth is compressed potential, not literal spacetime curvature. Desktop interaction, VR Preview menu, collision effect, real mission completion, and physics tests passed. Physical headset tests remain outstanding.

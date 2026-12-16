@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {body,preset,step,orbit,setVelocity,norm,sub,AU_KM,recommendedStep} from '../web-preview/gravity-physics.js';
+import {fieldHeight,launchVelocity,MISSIONS,missionResult,schwarzschildAU} from '../web-preview/experiment-tools.js';
+const bs=preset('orbit'),s=bs[0],b=bs[1];let v=launchVelocity(b,s,[0,0,1],1);b.v=v;assert.ok(orbit(b,s).ecc<1e-7);assert.ok(missionResult('orbit',b,s));b.v=launchVelocity(b,s,[0,0,1],1.5);assert.ok(missionResult('escape',b,s));assert.equal(missionResult('escape',null,s),false);
+assert.ok(fieldHeight(0,0,bs,4.5)<fieldHeight(8,8,bs,4.5));
+let bh=preset('blackhole');assert.equal(bh[0].m,10);assert.ok(Math.abs(bh[0].r-schwarzschildAU(10))<1e-12);setVelocity(bh[1],bh[0],1);assert.ok(missionResult('blackhole',bh[1],bh[0]));for(let i=0;i<1000;i++)step(bh,.000025);assert.ok(bh.every(x=>x.p.every(Number.isFinite)));let x=body('earth'),y=body('moon',[x.r*.5,0,0]);let events=[];step([x,y],1e-9,e=>events.push(e));assert.equal(events.length,1);assert.ok(events[0].p.every(Number.isFinite));assert.equal(Object.values(MISSIONS).reduce((a,b)=>a+b.points,0),700);console.log('PASS launch vector, potential field, black-hole mass/radius, mission classification, collision event and scores');
+const initial=fieldHeight(1,0,bs,4.5,1);s.m*=2;assert.ok(fieldHeight(1,0,bs,4.5,1)<initial);const near=[body('blackhole'),body('asteroid',[.00001,0,0],[0,0,100])];assert.ok(recommendedStep(near)<.000025);console.log('PASS fixed mass reference and close encounter step limit');
