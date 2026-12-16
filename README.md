@@ -1,4 +1,4 @@
-# Gravity Lab V0.4 — Interactive orbital physics
+# Gravity Lab V0.5 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
 
@@ -25,3 +25,6 @@ The default experience is a four-stage campaign. Select one of three speeds, ins
 
 ## V0.4 — Junior Science Lab
 Default entry now offers three experiment sets (four activities), a guided scored mission mode, and an advanced sandbox. Junior experiments use plain-language choices, a predicted path, start, observation and explanatory results without right/wrong scoring. Mass comparison varies the central mass while preserving the reference tangential speed. PC and VR Preview share the same experience. All four test suites and browser interactions passed. Educational short-duration Newtonian model; no new voice assets or physical headset validation.
+
+## V0.5 — Surface Gravity Lab
+Junior set 4 compares Earth, Moon and Mars in three simultaneous lab stations. Identical balls drop from 2 m, or simplified astronaut models jump with 3 m/s initial vertical velocity. Uses constant local g = 9.8, 1.62, 3.73 m/s^2, respectively; no drag, terrain simulation or human biomechanics. Sources: https://nssdc.gsfc.nasa.gov/planetary/factsheet/ and individual Moon and Mars fact sheets. Local procedural geometry and reused planetary textures; no new external art. Optional numeric details and synthesized landing chimes (not narration). All five test suites passed, plus Chromium desktop and simulated VR interaction, including return to prior orbital labs. Quest hardware validation remains pending.
