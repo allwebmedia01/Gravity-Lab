@@ -1,3 +1,17 @@
+# Gravity Discovery Center V2.0 — Minimal cinematic experience
+
+Open the solar overview, fly freely, select a planet or choose one of five independent experiments: drop, jump, weigh, orbit and black hole. PC WASD/QE, R reset, M experiments, pointer select. Quest left stick move, right stick turn, trigger select/grab/release, grip experiment menu, B back to overview (overview: opens experiments). No required mission or score in public UI; legacy physics modules are retained for regression tests. UI and VO cues are local; no narration recorded yet.
+
+Visuals use actual NASA GLB astronaut and Apollo Lunar Module with procedural fallback, Solar System Scope planet maps, NASA star map, restrained filmic tone mapping, axial tilt, artistic spin rates, Sun-centered lighting and atmosphere rims. Distances/sizes and time are illustrative; black hole uses Newtonian approximation, not relativity. Physical Quest validation and artistic tuning remain necessary. Run `npm test` and `node server.cjs` (localhost:8081). APK workflow is manual-only until requested.
+
+## Credits
+- Solar System Scope planet textures, CC BY 4.0: https://www.solarsystemscope.com/textures/ (existing assets).
+- NASA 3D Resources astronaut: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Astronaut (original GLB, SHA 20b576367f8cdc40e9688be24b269a0a74acbff7).
+- NASA 3D Resources Apollo Lunar Module: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Apollo%20Lunar%20Module (original GLB, SHA 74b7b99a60f9903a0592fd763ed14482204e24d9).
+- NASA asset usage: https://www.nasa.gov/nasa-brand-center/images-and-media/ . No NASA endorsement implied.
+- Existing NASA Deep Star Map and Bennu model retained. Three.js r187, MIT; bundled original GLTFLoader/BufferGeometryUtils/SkeletonUtils with relative import paths adapted.
+
+## Previous version reference
 # Gravity Discovery Center V1.2 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.

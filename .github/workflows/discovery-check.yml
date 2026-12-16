@@ -18,4 +18,4 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js && node --check web-preview/solar-creative.js
+      - run: node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js && node --check web-preview/solar-creative.js && node --check web-preview/cinematic-assets.js && node --check web-preview/surface-lab.js
