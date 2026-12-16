@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {SURFACES,WEIGH_MASS,PAIR_MASSES,outcome,heightAt,weight} from '../web-preview/surface-physics.js';
+assert.equal(WEIGH_MASS,2);assert.deepEqual(PAIR_MASSES,[1,5]);for(const p of SURFACES){assert.equal(outcome(p.g,'pair').duration,outcome(p.g,'drop').duration);assert.equal(heightAt(p.g,'pair',.2),heightAt(p.g,'drop',.2));assert.ok(heightAt(p.g,'pair',outcome(p.g,'pair').duration)<1e-9);assert.equal(heightAt(p.g,'weigh',.2),0);assert.equal(weight(WEIGH_MASS,p.g),2*p.g)}
+assert.equal(weight(2,9.8),19.6);assert.equal(weight(2,1.62),3.24);assert.equal(weight(2,3.73),7.46);console.log('PASS equal-mass weight comparison and mass-independent vacuum free fall');
