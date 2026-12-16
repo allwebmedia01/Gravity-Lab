@@ -1,0 +1,34 @@
+import {G,TYPES,body,center,circular,norm,sub,step,recommendedStep,orbit,AU_KM} from './gravity-physics.js';
+import {PLANETS} from './solar-overview-data.js';
+const clone=x=>structuredClone(x);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// Initialize at the visible overview phases, then integrate in AU, years, solar masses.
+export function experimentBodies(years=0){
+ const sun=body('sun'),bs=[sun];
+ for(const p of PLANETS){const a=p.phase+2*Math.PI*years/p.period,r=p.au,v=Math.sqrt(G*(sun.m+TYPES[p.id][1])/r);bs.push(body(p.id,[r*Math.cos(a),0,r*Math.sin(a)],[-v*Math.sin(a),0,v*Math.cos(a)]))}
+ const e=bs.find(b=>b.type==='earth'),a=2*Math.PI*years/.0748,d=.0025696,m=body('moon',[e.p[0]+d*Math.cos(a),0,e.p[2]+d*Math.sin(a)]),v=circular(e,m,d);m.v=[e.v[0]-v*Math.sin(a),e.v[1],e.v[2]+v*Math.cos(a)];bs.push(m);return center(bs)
+}
+export function displayDistance(r){
+ if(r<=PLANETS[0].au)return Math.max(0,r)/PLANETS[0].au*PLANETS[0].radius;
+ for(let i=1;i<PLANETS.length;i++){const a=PLANETS[i-1],b=PLANETS[i];if(r<=b.au)return a.radius+(b.radius-a.radius)*(r-a.au)/(b.au-a.au)}
+ const p=PLANETS.at(-1);return p.radius+Math.log1p((r-p.au)/p.au)*4;
+}
+export function displayPosition(b,bs){
+ const s=bs.find(x=>x.type==='sun');if(!s)return [0,0,0];const d=sub(b.p,s.p),r=norm(d);const base=r?d.map(x=>x*displayDistance(r)/r):[0,0,0];
+ if(b.type==='moon'){const e=bs.find(x=>x.type==='earth');if(e){const v=sub(b.p,e.p),rr=norm(v),a=displayPosition(e,bs),w=clamp((.018-rr)/.012,0,1),q=rr?Math.min(1.5,.52*rr/.0025696)/rr:0;return base.map((x,i)=>x*(1-w)+(a[i]+v[i]*q)*w)}}
+ return base;
+}
+export function createSolarExperiment(years=0){
+ let bs=experimentBodies(years),time=0,history=[],events=[],action='';const initial=clone(bs);
+ function snapshot(){history.push({bs:clone(bs),time,events:[...events],action});if(history.length>12)history.shift()}
+ function find(id){return bs.find(b=>b.type===id)}
+ function parent(b){return b.type==='moon'?(find('earth')||find('sun')):find('sun')}
+ function mass(id,factor){const b=find(id);if(!b||![.5,2].includes(factor))return false;const m=clamp(b.m*factor,TYPES[id][1]*.125,TYPES[id][1]*8);if(m===b.m)return false;snapshot();b.m=m;b.r=TYPES[id][2]/AU_KM*Math.cbrt(m/TYPES[id][1]);action='mass.'+(factor>1?'up':'down');events=[];return true}
+ function speed(id,factor){const b=find(id),p=b&&parent(b);if(!p||p===b||![0,.5,1,1.5].includes(factor))return false;const d=sub(b.p,p.p),r=norm(d);if(r<=0)return false;snapshot();const v=circular(p,b,r)*factor,n=Math.hypot(d[0],d[2]);if(n<1e-12){b.v=[p.v[0]+v,p.v[1],p.v[2]]}else b.v=[p.v[0]-v*d[2]/n,p.v[1],p.v[2]+v*d[0]/n];action='speed.'+String(factor).replace('.','_');events=[];return true}
+ function asteroid(){if(find('asteroid')||!find('sun'))return false;snapshot();const s=find('sun'),e=find('earth'),a=e?Math.atan2(e.p[2]-s.p[2],e.p[0]-s.p[0])+.28:.5,r=1.45,b=body('asteroid',[s.p[0]+r*Math.cos(a),s.p[1],s.p[2]+r*Math.sin(a)]),v=circular(s,b,r)*.73;b.v=[s.v[0]-v*Math.sin(a),s.v[1],s.v[2]+v*Math.cos(a)];bs.push(b);action='asteroid';events=[];return true}
+ function advance(dt,budget=()=>false){let left=Math.min(.05,Math.max(0,dt))*.12,n=0;while(left>1e-10&&n<96){if(n>4&&budget())break;const h=Math.min(left,recommendedStep(bs,.0001));const ev=step(bs,h);if(ev.length)events.push(...ev);events=events.slice(-3);time+=h;left-=h;n++}return n}
+ function undo(){const h=history.pop();if(!h)return false;bs=h.bs;time=h.time;events=h.events;action=h.action;return true}
+ function reset(){bs=clone(initial);time=0;history=[];events=[];action=''}
+ function info(id){const b=find(id),p=b&&parent(b);if(!b)return null;const q=p&&p!==b?orbit(b,p):null;return {mass:b.m/TYPES[id][1],ratio:q?.ratio??null,bound:q?.bound??null,ecc:q?.ecc??null}}
+ return {bodies:()=>bs,find,mass,speed,asteroid,advance,undo,reset,info,canUndo:()=>history.length>0,time:()=>time,events:()=>[...events],action:()=>action};
+}
