@@ -1,4 +1,4 @@
-# Gravity Discovery Center V1.1 — Interactive orbital physics
+# Gravity Discovery Center V1.2 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
 
@@ -46,3 +46,6 @@ The overview switches to a live Newtonian N-body simulation at the first experim
 
 ## V1.1 — Solar Tools
 Tools tab: ray-based grab/aim/release sets selected non-primary body's velocity, not position; direction is a screen-facing plane and strength is display-distance based, not measured hand throw. G toggles tool on desktop. One additional planet, star and black hole each (illustrative initial values), distinct IDs and undo. Gravity Vision arrows show direction only, not relative magnitude or spacetime curvature. Time rate 0.25/1/2/4×, bounded integrator may slow actual simulation. Mini map uses projected display coordinates; player marker clamps at map edge, no precise physical scale. Focus repositions view, not physical head. All previous labs remain. No voice recordings added. Browser and physical Quest acceptance pending.
+
+## V1.2 Creative Physics
+Creative tab adds a single-star starting system, binary-star model and solar preset, drag/place on the orbital plane with circular tangential velocity, conceptual Newtonian potential grid, bounded cosmetic collision sparks and optional synthesized feedback. Sparks are not simulated fragments; inelastic merger physics unchanged. Reset and undo supported. APK workflow is manual-only until explicitly requested. No recorded VO included. Physical Quest testing pending.
