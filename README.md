@@ -1,4 +1,4 @@
-# Gravity Lab V0.3 — Interactive orbital physics
+# Gravity Lab V0.4 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
 
@@ -22,3 +22,6 @@ Adds six scenarios including a Newtonian high-mass black-hole exercise, four sco
 
 ## V0.3 — Guided missions
 The default experience is a four-stage campaign. Select one of three speeds, inspect the dashed approximate two-body trajectory, launch, observe for four real seconds and receive feedback. Incorrect attempts can be retried; each mission awards points once per campaign. The advanced sandbox is separate and preserves the original simulation tools. Added procedural observation deck rings and shared guided XR panel. Actual PC/VR Preview interaction tests passed, and all 12 choices were verified by physics tests. The observations are brief educational classifications, not long-term stability proofs. The deck is stylized rather than a measured spacecraft interior. No new VO or external assets; physical Quest tests remain outstanding.
+
+## V0.4 — Junior Science Lab
+Default entry now offers three experiment sets (four activities), a guided scored mission mode, and an advanced sandbox. Junior experiments use plain-language choices, a predicted path, start, observation and explanatory results without right/wrong scoring. Mass comparison varies the central mass while preserving the reference tangential speed. PC and VR Preview share the same experience. All four test suites and browser interactions passed. Educational short-duration Newtonian model; no new voice assets or physical headset validation.
