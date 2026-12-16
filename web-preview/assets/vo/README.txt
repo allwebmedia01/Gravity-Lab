@@ -8,3 +8,5 @@ V1.0 overview: overview.welcome; overview.experiment.mass.up; overview.experimen
 Optional selected-body introductions: overview.planet.{sun,mercury,venus,earth,moon,mars,jupiter,saturn,uranus,neptune,asteroid}.
 
 V1.1: overview.experiment.launch; overview.experiment.spawn.extra-planet; overview.experiment.spawn.extra-star; overview.experiment.spawn.extra-blackhole. Selected-body intros can use overview.planet.extra-planet, overview.planet.extra-star, overview.planet.extra-blackhole.
+
+V1.2: overview.experiment.place; overview.experiment.collision; overview.experiment.scenario.solar; overview.experiment.scenario.empty; overview.experiment.scenario.binary.

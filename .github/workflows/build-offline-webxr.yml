@@ -1,12 +1,6 @@
 name: Build Offline WebXR APK
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'web-preview/**'
-      - 'offline-android/**'
-      - '.github/workflows/build-offline-webxr.yml'
 permissions:
   contents: read
 jobs:
@@ -21,7 +15,7 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v4
       - name: Test physics
-        run: npm test && node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js
+        run: npm test && node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js && node --check web-preview/solar-creative.js
       - name: Install Android build tools
         run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
       - name: Package offline content and build APK
@@ -41,12 +35,12 @@ jobs:
           (cd out && zip -q -0 -r base.apk assets)
           "$B/zipalign" -f 4 out/base.apk out/aligned.apk
           keytool -genkeypair -keystore out/test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Gravity Lab Test'
-          "$B/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/Gravity-Lab-Offline-V1.1.apk out/aligned.apk
-          "$B/apksigner" verify --verbose out/Gravity-Lab-Offline-V1.1.apk
-          "$B/aapt" dump badging out/Gravity-Lab-Offline-V1.1.apk
+          "$B/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/Gravity-Lab-Offline-V1.2.apk out/aligned.apk
+          "$B/apksigner" verify --verbose out/Gravity-Lab-Offline-V1.2.apk
+          "$B/aapt" dump badging out/Gravity-Lab-Offline-V1.2.apk
           python3 - <<'PY'
           import zipfile
-          with zipfile.ZipFile('out/Gravity-Lab-Offline-V1.1.apk') as z:
+          with zipfile.ZipFile('out/Gravity-Lab-Offline-V1.2.apk') as z:
               names=z.namelist()
               assert 'assets/web/index.html' in names
               assert 'assets/web/lab.js' in names
@@ -56,6 +50,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: Gravity-Lab-Offline-V1.1
-          path: out/Gravity-Lab-Offline-V1.1.apk
+          name: Gravity-Lab-Offline-V1.2
+          path: out/Gravity-Lab-Offline-V1.2.apk
           if-no-files-found: error

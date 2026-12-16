@@ -17,13 +17,20 @@ export function displayDistance(r){
  for(let i=1;i<PLANETS.length;i++){const a=PLANETS[i-1],b=PLANETS[i];if(r<=b.au)return a.radius+(b.radius-a.radius)*(r-a.au)/(b.au-a.au)}
  const p=PLANETS.at(-1);return p.radius+Math.log1p((r-p.au)/p.au)*4;
 }
+export function physicalDistance(r){
+ r=Math.max(0,r);if(r<=PLANETS[0].radius)return r/PLANETS[0].radius*PLANETS[0].au;
+ for(let i=1;i<PLANETS.length;i++){const a=PLANETS[i-1],b=PLANETS[i];if(r<=b.radius)return a.au+(b.au-a.au)*(r-a.radius)/(b.radius-a.radius)}
+ const p=PLANETS.at(-1);return p.au*(1+Math.expm1(Math.min(4,(r-p.radius)/4)));
+}
+export function displayToPhysical(v){const r=norm(v);return r?v.map(x=>x*physicalDistance(r)/r):[0,0,0]}
+export function potentialAt(v,bs){const s=bs.find(x=>objectKey(x)==='sun')||bs.reduce((a,b)=>!a||b.m>a.m?b:a,null);if(!s)return 0;const p=displayToPhysical(v).map((x,i)=>x+s.p[i]);return bs.reduce((u,b)=>u+b.m/Math.max(.035,norm(sub(p,b.p))),0)}
 export function displayPosition(b,bs){
  const s=bs.find(x=>objectKey(x)==='sun')||bs.reduce((a,b)=>!a||b.m>a.m?b:a,null);if(!s)return [0,0,0];const d=sub(b.p,s.p),r=norm(d);const base=r?d.map(x=>x*displayDistance(r)/r):[0,0,0];
  if(objectKey(b)==='moon'){const e=bs.find(x=>objectKey(x)==='earth');if(e){const v=sub(b.p,e.p),rr=norm(v),a=displayPosition(e,bs),w=clamp((.018-rr)/.012,0,1),q=rr?Math.min(1.5,.52*rr/.0025696)/rr:0;return base.map((x,i)=>x*(1-w)+(a[i]+v[i]*q)*w)}}
  return base;
 }
 export function createSolarExperiment(years=0){
- let bs=experimentBodies(years),time=0,history=[],events=[],action='';const initial=clone(bs);
+ let bs=experimentBodies(years),time=0,history=[],events=[],action='',impacts=[];const initial=clone(bs);
  function snapshot(){history.push({bs:clone(bs),time,events:[...events],action});if(history.length>12)history.shift()}
  function find(id){return bs.find(b=>objectKey(b)===id)}
  function parent(b){const sun=find('sun')||bs.reduce((a,x)=>x!==b&&(!a||x.m>a.m)?x:a,null);return objectKey(b)==='moon'?(find('earth')||sun):sun}
@@ -32,9 +39,12 @@ export function createSolarExperiment(years=0){
  function asteroid(){if(find('asteroid')||!find('sun'))return false;snapshot();const s=find('sun'),e=find('earth'),a=e?Math.atan2(e.p[2]-s.p[2],e.p[0]-s.p[0])+.28:.5,r=1.45,b=body('asteroid',[s.p[0]+r*Math.cos(a),s.p[1],s.p[2]+r*Math.sin(a)]),v=circular(s,b,r)*.73;b.v=[s.v[0]-v*Math.sin(a),s.v[1],s.v[2]+v*Math.cos(a)];bs.push(b);action='asteroid';events=[];return true}
  function spawn(id){const type=SPAWN_TYPES[id],s=find('sun');if(!type||find(id)||!s||bs.length>=14)return false;snapshot();const r=id==='extra-planet'?2.5:id==='extra-star'?12:18,a=id==='extra-planet'?1.1:id==='extra-star'?2.3:4.4;const b=body(type,[s.p[0]+r*Math.cos(a),s.p[1],s.p[2]+r*Math.sin(a)],[0,0,0],id==='extra-star'?.5:1);b.key=id;b.name=id==='extra-star'?'ดาวฤกษ์ใหม่':id==='extra-planet'?'ดาวเคราะห์ใหม่':'หลุมดำใหม่';if(type==='blackhole')b.r=schwarzschildAU(b.m);const v=circular(s,b,r)*.85;b.v=[s.v[0]-v*Math.sin(a),s.v[1],s.v[2]+v*Math.cos(a)];bs.push(b);action='spawn.'+id;events=[];return true}
  function launch(id,direction,ratio){const b=find(id),p=b&&parent(b);if(!b||!p||p===b||!Array.isArray(direction)||direction.length!==3||!direction.every(Number.isFinite)||norm(direction)<1e-8||!Number.isFinite(ratio)||ratio<0||ratio>2.3)return false;snapshot();b.v=launchVelocity(b,p,direction,ratio);action='launch';events=[];return true}
- function advance(dt,budget=()=>false,rate=1){let left=Math.min(.05,Math.max(0,dt))*.12*clamp(Number.isFinite(rate)?rate:1,.25,4),n=0;while(left>1e-10&&n<96){if(n>4&&budget())break;const h=Math.min(left,recommendedStep(bs,.0001));const ev=step(bs,h);if(ev.length)events.push(...ev);events=events.slice(-3);time+=h;left-=h;n++}return n}
- function undo(){const h=history.pop();if(!h)return false;bs=h.bs;time=h.time;events=h.events;action=h.action;return true}
- function reset(){bs=clone(initial);time=0;history=[];events=[];action=''}
+ function scenario(kind){if(!['empty','binary','solar'].includes(kind))return false;snapshot();if(kind==='solar')bs=experimentBodies(years);else if(kind==='empty')bs=[body('sun')];else{const a=body('sun',[-1,0,0]),b=body('sun',[1,0,0],[0,0,0],.7);b.key='extra-star';b.name='ดาวฤกษ์คู่';const v=circular(a,b,2);a.v[2]=-v*b.m/(a.m+b.m);b.v[2]=v*a.m/(a.m+b.m);bs=center([a,b,body('earth',[0,0,5],[Math.sqrt(G*(a.m+b.m)/5),0,0])])}time=0;events=[];impacts=[];action='scenario.'+kind;return true}
+ function place(id,display){const b=find(id),s=find('sun');if(!b||!s||b===s||!Array.isArray(display)||display.length!==3||!display.every(Number.isFinite)||norm(display)<.9||norm(display)>24)return false;const d=displayToPhysical(display),p=d.map((x,i)=>x+s.p[i]);if(bs.some(x=>x!==b&&norm(sub(p,x.p))<x.r+b.r))return false;snapshot();b.p=p;const v=circular(s,b,norm(d)),n=Math.hypot(d[0],d[2]);b.v=n>1e-9?[s.v[0]-v*d[2]/n,s.v[1],s.v[2]+v*d[0]/n]:[s.v[0]+v,s.v[1],s.v[2]];action='place';events=[];return true}
+ function drainImpacts(){const result=impacts;impacts=[];return result}
+ function advance(dt,budget=()=>false,rate=1){let left=Math.min(.05,Math.max(0,dt))*.12*clamp(Number.isFinite(rate)?rate:1,.25,4),n=0;while(left>1e-10&&n<96){if(n>4&&budget())break;const h=Math.min(left,recommendedStep(bs,.0001));const ev=step(bs,h,impact=>{const fake={p:impact.p,type:'impact'};impacts.push({p:displayPosition(fake,bs),types:impact.types});if(impacts.length>8)impacts.shift()});if(ev.length)events.push(...ev);events=events.slice(-3);time+=h;left-=h;n++}return n}
+ function undo(){const h=history.pop();if(!h)return false;bs=h.bs;time=h.time;events=h.events;impacts=[];action=h.action;return true}
+ function reset(){bs=clone(initial);time=0;history=[];events=[];impacts=[];action=''}
  function info(id){const b=find(id),p=b&&parent(b);if(!b)return null;const q=p&&p!==b?orbit(b,p):null;return {mass:b.m/TYPES[objectType(id)][1],ratio:q?.ratio??null,bound:q?.bound??null,ecc:q?.ecc??null}}
- return {bodies:()=>bs,find,mass,speed,asteroid,spawn,launch,advance,undo,reset,info,canUndo:()=>history.length>0,time:()=>time,events:()=>[...events],action:()=>action};
+ return {bodies:()=>bs,find,mass,speed,asteroid,spawn,launch,scenario,place,drainImpacts,advance,undo,reset,info,canUndo:()=>history.length>0,time:()=>time,events:()=>[...events],action:()=>action};
 }

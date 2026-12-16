@@ -1,0 +1,12 @@
+import * as THREE from './vendor/three.module.js';
+import {potentialAt} from './solar-experiment.js';
+export function createCreativeEffects(root){
+ const n=24,size=15,points=[];for(let i=0;i<=n;i++)for(let j=0;j<n;j++){const x=-size+2*size*i/n,z=-size+2*size*j/n,d=2*size/n;points.push([x,z],[x,z+d],[z,x],[z+d,x])}
+ const pos=new Float32Array(points.length*3),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const grid=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0x53c4df,transparent:true,opacity:.36,depthWrite:false}));grid.frustumCulled=false;grid.visible=false;root.add(grid);let last=-Infinity,age=0,enabled=false;
+ const N=96,particlePos=new Float32Array(N*3),particleColor=new Float32Array(N*3),pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(particlePos,3));pgeo.setAttribute('color',new THREE.BufferAttribute(particleColor,3));const particles=new THREE.Points(pgeo,new THREE.PointsMaterial({size:.065,vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));particles.frustumCulled=false;particles.visible=false;root.add(particles);const slots=Array(N).fill(null);let next=0,collisionCount=0;
+ function burst(p){collisionCount++;for(let i=0;i<24;i++){const a=i*2.399963,y=2*((i+.5)/24)-1,h=Math.sqrt(1-y*y),v=new THREE.Vector3(Math.cos(a)*h,y,Math.sin(a)*h).multiplyScalar(.45+(i%7)*.13);slots[next]={p:new THREE.Vector3(...p),v,life:1.15+(i%4)*.18,max:1.7};next=(next+1)%N}}
+ function tick(dt,bs){age+=dt;grid.visible=enabled;if(enabled&&bs&&age-last>.16){last=age;for(let i=0;i<points.length;i++){const [x,z]=points[i],u=potentialAt([x,0,z],bs);pos[i*3]=x;pos[i*3+1]=-.38-Math.min(2.7,.62*Math.log1p(u*4));pos[i*3+2]=z}geo.attributes.position.needsUpdate=true}
+ let count=0;for(let i=0;i<N;i++){const p=slots[i],j=i*3;if(p&&p.life>0){p.life-=dt;p.p.addScaledVector(p.v,dt);p.p.toArray(particlePos,j);const a=Math.max(0,p.life/p.max);particleColor.set([a,a*.62,a*.21],j);count++}else{particlePos.set([0,0,0],j);particleColor.set([0,0,0],j)}}particles.visible=count>0;if(count){pgeo.attributes.position.needsUpdate=true;pgeo.attributes.color.needsUpdate=true}}
+ function clear(){slots.fill(null);particles.visible=false;last=-Infinity}
+ return {tick,burst,clear,toggle(){enabled=!enabled;last=-Infinity;return enabled},enabled:()=>enabled,count:()=>collisionCount}
+}
