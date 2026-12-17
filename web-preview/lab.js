@@ -5,7 +5,7 @@ import {flowPhase,flowHint,flowCue,flowTitle} from './learning-flow.js?v=23';
 import {createSolarHUD} from './solar-hud.js';
 import {overviewCamera,PLANETS} from './solar-overview-data.js';
 import {createDiscoveryCenter} from './discovery-center.js?v=09';
-import {createJourney,station,cueKey,createNarrator} from './discovery-journey.js';
+import {createJourney,station,cueKey,createNarrator} from './discovery-journey.js?v=23';
 import {createSurfaceLab} from './surface-lab.js?v=21';
 import {KIDS_SETS,KIDS_LABS,childResult} from './kids-lab.js?v=04';
 import {CAMPAIGN,feedback,sampleTrajectory} from './campaign.js?v=03';

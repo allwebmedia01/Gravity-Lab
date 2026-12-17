@@ -8,5 +8,5 @@ export const FLOW=Object.freeze({
 });
 export function flowPhase(stage){return stage==='result'?'result':['running','observe'].includes(stage)?'observe':stage==='ready'?'ready':'choose'}
 export function flowTitle(id){return FLOW[id]?.title||'ทดลองแรงโน้มถ่วง'}
-export function flowHint(id,phase){return FLOW[id]?.[phase==='choose'?'ready':phase]||''}
+export function flowHint(id,phase){if(phase==='ready'&&['orbit','blackhole'].includes(id))return 'กดเริ่มทดลอง';return FLOW[id]?.[phase==='choose'?'ready':phase]||''}
 export function flowCue(id,phase){const key=phase==='choose'||phase==='ready'?'intro':phase;if(['orbit','blackhole'].includes(id)){return 'orbit.'+(id==='orbit'?0:3)+'.'+(phase==='ready'?'aim':key)}return 'surface.'+id+'.'+key}
