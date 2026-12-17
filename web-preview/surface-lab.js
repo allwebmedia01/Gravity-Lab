@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.js';
+import {studyModel} from './cinematic-assets.js?v=21';
 import {SURFACES,DROP_HEIGHT,JUMP_SPEED,WEIGH_MASS,PAIR_MASSES,weight,outcome,heightAt} from './surface-physics.js?v=06';
 export function createSurfaceLab(texture){
  const group=new THREE.Group(),stations=[],size=.85;
@@ -8,13 +9,13 @@ export function createSurfaceLab(texture){
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));return {mesh:m,canvas:c,ctx:x,tex:t}
  }
  function write(s,text){const x=s.ctx;x.clearRect(0,0,768,160);x.fillStyle='#102536';x.beginPath();x.roundRect(4,4,760,152,22);x.fill();x.strokeStyle='#528693';x.stroke();x.font='bold 47px Sarabun';x.textAlign='center';x.fillStyle='#dffcff';x.fillText(text,384,99,720);s.tex.needsUpdate=true}
- const floor=new THREE.Mesh(new THREE.BoxGeometry(9.6,.18,3.25),new THREE.MeshStandardMaterial({color:0x102535,metalness:.45,roughness:.5}));floor.position.set(0,-.13,0);group.add(floor);
+ const floor=new THREE.Mesh(new THREE.BoxGeometry(9.6,.18,3.25),new THREE.MeshStandardMaterial({color:0x18242d,metalness:.58,roughness:.37}));floor.position.set(0,-.13,0);group.add(floor);
  // Real-sized laboratory framing, window and lit work benches.
- const walls=new THREE.Group();group.add(walls);const steel=new THREE.MeshStandardMaterial({color:0x294552,metalness:.55,roughness:.46}),glow=new THREE.MeshBasicMaterial({color:0x74dedf,toneMapped:false});
+ const walls=new THREE.Group();group.add(walls);const steel=new THREE.MeshStandardMaterial({color:0x47535c,metalness:.68,roughness:.32}),glow=new THREE.MeshBasicMaterial({color:0x74dedf,toneMapped:false});
  function beam(w,h,d,x,y,z,m=steel){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);walls.add(o);return o}
- beam(12,.24,8,0,-.45,-.3);beam(12,.18,.3,0,4.85,-1.8);for(const x of [-5.8,-3.05,0,3.05,5.8]){beam(.14,5,.22,x,2.2,-1.9);beam(.065,4.3,.09,x,2.2,-1.74,glow)}beam(12,.16,.24,0,.1,-1.9);for(const x of [-5.4,5.4]){beam(.2,4.8,4,x,2,-.6);beam(.045,.05,4.0,x,4.4,-.6,glow)}
- const banner=sign('GRAVITY / SURFACE LAB',6.3,.65);banner.mesh.position.set(0,4.95,-1.5);group.add(banner.mesh);
- const sun=new THREE.DirectionalLight(0xffeed9,2);sun.position.set(-4,8,5);group.add(sun);
+ beam(12,.24,8,0,-.45,-.3);const inset=new THREE.MeshStandardMaterial({color:0x202d39,metalness:.55,roughness:.42}),trim=new THREE.MeshStandardMaterial({color:0x8595a1,metalness:.8,roughness:.28});for(let i=0;i<7;i++){beam(1.56,.035,3.18,(i-3)*1.61,-.29,-2.5,inset);beam(.035,.042,3.18,(i-3)*1.61+.79,-.267,-2.5,trim)}beam(12,.18,.3,0,4.85,-1.8);for(const x of [-5.8,-3.05,0,3.05,5.8]){beam(.14,5,.22,x,2.2,-1.9);beam(.065,4.3,.09,x,2.2,-1.74,glow)}beam(12,.16,.24,0,.1,-1.9);for(const x of [-5.4,5.4]){beam(.2,4.8,4,x,2,-.6);beam(.045,.05,4.0,x,4.4,-.6,glow)}
+ const banner=sign('GRAVITY / SURFACE LAB',7.7,.65);banner.mesh.position.set(0,4.95,-1.5);group.add(banner.mesh);
+ const sun=new THREE.DirectionalLight(0xffeed9,3.2);sun.position.set(-4,8,5);group.add(sun);const fill=new THREE.DirectionalLight(0x95cfff,.8);fill.position.set(2,4,-6);group.add(fill);const accent=new THREE.MeshBasicMaterial({color:0x83c9d8,toneMapped:false});for(const x of [-4.7,4.7])beam(.04,.045,3.1,x,.01,0,accent);
  for(const [i,p] of SURFACES.entries()){
  const x=(i-1)*3.1,s=new THREE.Group();s.position.x=x;group.add(s);
  const platform=new THREE.Mesh(new THREE.CylinderGeometry(1.24,1.35,.13,64),new THREE.MeshStandardMaterial({color:0x183746,metalness:.5,roughness:.55}));platform.position.y=-.035;s.add(platform);
@@ -30,7 +31,7 @@ export function createSurfaceLab(texture){
  const suit=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);figure.add(o);return o};
  suit(new THREE.CapsuleGeometry(.14,.28,5,12),white,0,.46,0);suit(new THREE.SphereGeometry(.17,24,16),white,0,.79,0);const face=suit(new THREE.SphereGeometry(.13,20,12),visor,0,.79,.10);face.scale.set(1,.78,.5);
  for(const k of [-1,1]){suit(new THREE.CapsuleGeometry(.057,.22,4,8),white,k*.095,.15,0);const arm=suit(new THREE.CapsuleGeometry(.048,.23,4,8),white,k*.205,.46,0);arm.rotation.z=k*.35}
- figure.scale.setScalar(.9);s.add(figure);
+ figure.scale.setScalar(.9);s.add(figure);const fallback=figure.children.slice();const hitProxy=new THREE.Mesh(new THREE.BoxGeometry(.6,1,.55),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hitProxy.position.y=.5;hitProxy.visible=false;figure.add(hitProxy);studyModel('nasa-astronaut.glb',.98).then(model=>{model.rotation.y=Math.PI/8;model.traverse(x=>{if(x.isMesh)x.raycast=()=>{}});for(const part of fallback)part.visible=false;hitProxy.visible=true;figure.add(model);hitProxy.userData.surface='jump';group.userData.astronautLoaded=true;document.body.dataset.astronaut='loaded'}).catch(e=>console.warn('Astronaut fallback:',e.message));
  const ticks=[];for(let h=0;h<=3;h+=.5){ticks.push(new THREE.Vector3(.82,.05+h*size,-.15),new THREE.Vector3(.82+(Number.isInteger(h)?.21:.10),.05+h*size,-.15))}ticks.push(new THREE.Vector3(.82,.05,-.15),new THREE.Vector3(.82,2.6,-.15));const ruler=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ticks),new THREE.LineBasicMaterial({color:p.color,transparent:true,opacity:.7}));s.add(ruler);
  stations.push({p,s,ball,ball2,pairLabel,scaleDeck,cube,massSign,bar,figure,globe,meter,title,ruler,last:''});ball.userData.surface='drop';ball2.userData.surface='drop';cube.userData.surface='weigh';for(const o of figure.children)o.userData.surface='jump';
  }
@@ -45,10 +46,10 @@ export function createSurfaceLab(texture){
  function setInstruction(text){write(banner,text)}
  function setActions(items){for(const b of buttons){group.remove(b.mesh);b.mesh.geometry.dispose();b.mesh.material.dispose();b.tex.dispose()}buttons.length=actionTargets.length=0;const width=2.5;items.forEach((item,i)=>{const b=sign(item.label,width,.52,item.primary?'#8af7df':'#b1cad7');b.mesh.position.set((i-(items.length-1)/2)*2.63,-.015,2.85);b.mesh.rotation.x=-.12;b.mesh.userData.action=item.action;group.add(b.mesh);buttons.push(b);actionTargets.push(b.mesh)})}
  function action(ray){group.updateWorldMatrix(true,true);return new THREE.Raycaster(ray.origin,ray.direction).intersectObjects(actionTargets)[0]?.object.userData.action||null}
- function grab(ray){if(status!=='ready'||held)return false;group.updateWorldMatrix(true,true);const targets=stations.flatMap(st=>kind==='weigh'?[st.cube]:kind==='jump'?st.figure.children:kind==='pair'?[st.ball,st.ball2]:[st.ball]);const hit=new THREE.Raycaster(ray.origin,ray.direction).intersectObjects(targets)[0];if(!hit)return false;const st=stations.find(s=>[s.ball,s.ball2,s.cube,...s.figure.children].includes(hit.object));held={st,kind:hit.object.userData.surface,valid:false};render();return true}
+ function grab(ray){if(status!=='ready'||held)return false;group.updateWorldMatrix(true,true);const targets=stations.flatMap(st=>kind==='weigh'?[st.cube]:kind==='jump'?st.figure.children.filter(x=>x.visible&&x.isMesh):kind==='pair'?[st.ball,st.ball2]:[st.ball]);const hit=new THREE.Raycaster(ray.origin,ray.direction).intersectObjects(targets)[0];if(!hit)return false;const st=stations.find(s=>[s.ball,s.ball2,s.cube,...s.figure.children].includes(hit.object));held={st,kind:hit.object.userData.surface,valid:false};render();return true}
  function move(ray){if(!held||held.kind!=='weigh')return;const st=held.st;st.scaleDeck.updateWorldMatrix(true,false);const r=ray.clone().applyMatrix4(st.scaleDeck.matrixWorld.clone().invert()),p=r.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),0),new THREE.Vector3());if(!p)return;st.cube.position.set(THREE.MathUtils.clamp(p.x,-1.35,1.35),THREE.MathUtils.clamp(p.y,.57,1.6),0);st.massSign.mesh.position.set(st.cube.position.x,st.cube.position.y+.43,.5);held.valid=Math.abs(p.x)<.53&&p.y<1.45&&p.y>.2;st.cube.material.emissive.setHex(held.valid?0x185e46:0x452d0c)}
  function release(ray){if(!held)return false;move(ray);const h=held;held=null;h.st.cube.material.emissive.setHex(0);render();return h.kind!=='weigh'||h.valid}
  function cancel(){if(held){held.st.cube.material.emissive.setHex(0);held=null;render()}}
  function state(){return {kind,status,time,detail,landed:[...landed],results:SURFACES.map(p=>({...p,...outcome(p.g,kind),height:heightAt(p.g,kind,time),force:weight(WEIGH_MASS,p.g),mass:WEIGH_MASS}))}}
- reset();group.visible=false;return {group,reset,start,tick,toggleDetail,state,setInstruction,setActions,action,grab,move,release,cancel,stations}
+ studyModel('nasa-apollo-lunar-module.glb',1.65).then(model=>{model.position.set(-.25,-.25,-3.65);model.rotation.y=-.55;group.add(model);group.userData.landerLoaded=true;document.body.dataset.lander='loaded'}).catch(e=>console.warn('Lunar module unavailable:',e.message));studyModel('nasa-ingenuity.glb',1.12).then(model=>{model.position.set(3.4,-.25,-3.45);model.rotation.y=-.38;group.add(model);document.body.dataset.ingenuity='loaded'}).catch(e=>console.warn('Ingenuity unavailable:',e.message));reset();group.visible=false;return {group,reset,start,tick,toggleDetail,state,setInstruction,setActions,action,grab,move,release,cancel,stations}
 }

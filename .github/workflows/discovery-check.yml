@@ -18,4 +18,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js && node --check web-preview/solar-creative.js
+      - run: node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js && node --check web-preview/solar-creative.js && node --check web-preview/cinematic-assets.js && node --check web-preview/surface-lab.js
+
+      - name: Install browser test client (no APK build)
+        run: npm install --no-save --package-lock=false playwright-core@1.58.2
+      - name: WebGL browser smoke test
+        run: node tests/browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: V2-browser-screenshots
+          path: browser-screenshots/
+          if-no-files-found: ignore

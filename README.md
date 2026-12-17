@@ -1,3 +1,17 @@
+# Gravity Discovery Center V2.0 — Minimal cinematic experience
+
+Open the solar overview, fly freely, select a planet or choose one of five independent experiments: drop, jump, weigh, orbit and black hole. PC WASD/QE, R reset, M experiments, pointer select. Quest left stick move, right stick turn, trigger select/grab/release, grip experiment menu, B back to overview (overview: opens experiments). No required mission or score in public UI; legacy physics modules are retained for regression tests. UI and VO cues are local; no narration recorded yet.
+
+Visuals use actual NASA GLB astronaut and Apollo Lunar Module with procedural fallback, Solar System Scope planet maps, NASA star map, restrained filmic tone mapping, axial tilt, artistic spin rates, Sun-centered lighting and atmosphere rims. Distances/sizes and time are illustrative; black hole uses Newtonian approximation, not relativity. Physical Quest validation and artistic tuning remain necessary. Run `npm test` and `node server.cjs` (localhost:8081). APK workflow is manual-only until requested.
+
+## Credits
+- Solar System Scope planet textures, CC BY 4.0: https://www.solarsystemscope.com/textures/ (existing assets).
+- NASA 3D Resources astronaut: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Astronaut (original GLB, SHA 20b576367f8cdc40e9688be24b269a0a74acbff7).
+- NASA 3D Resources Apollo Lunar Module: https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Apollo%20Lunar%20Module (original GLB, SHA 74b7b99a60f9903a0592fd763ed14482204e24d9).
+- NASA asset usage: https://www.nasa.gov/nasa-brand-center/images-and-media/ . No NASA endorsement implied.
+- Existing NASA Deep Star Map and Bennu model retained. Three.js r187, MIT; bundled original GLTFLoader/BufferGeometryUtils/SkeletonUtils and DRACOLoader with relative import paths adapted. Draco decoders bundled locally from the same release (Google Draco, Apache 2.0: https://github.com/google/draco/blob/main/LICENSE).
+
+## Previous version reference
 # Gravity Discovery Center V1.2 — Interactive orbital physics
 
 Independent project based on Space-Mission-VR reference commit 30aeb84cc92ad0b90bf8a0a2aff7e558601b986c. No changes to original.
@@ -49,3 +63,6 @@ Tools tab: ray-based grab/aim/release sets selected non-primary body's velocity,
 
 ## V1.2 Creative Physics
 Creative tab adds a single-star starting system, binary-star model and solar preset, drag/place on the orbital plane with circular tangential velocity, conceptual Newtonian potential grid, bounded cosmetic collision sparks and optional synthesized feedback. Sparks are not simulated fragments; inelastic merger physics unchanged. Reset and undo supported. APK workflow is manual-only until explicitly requested. No recorded VO included. Physical Quest testing pending.
+
+## V2.1 visual polish
+Added NASA Ingenuity Mars Helicopter original GLB (SHA 62dbbac41bed72d2300b036fcfe7be6994d12622): https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Ingenuity%20Mars%20Helicopter ; static exhibit, not scale or flight simulation. Added Solar System Scope Earth night map (CC BY 4.0 https://www.solarsystemscope.com/textures/), mirrored unmodified at https://github.com/Whitebee7/solarsystem/blob/main/textures/2k_earth_nightmap.jpg (SHA 863be2c70cbaaf1bf7b14dd3ab52486afd0d3abe). Night lights fade at the terminator; local PMREM environment provides reflections for metallic surfaces. No new public gameplay systems. Browser smoke checks include all five activities. APK workflow remains manual-only. Quest performance and visual acceptance pending.

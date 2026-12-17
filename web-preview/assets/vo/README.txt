@@ -10,3 +10,5 @@ Optional selected-body introductions: overview.planet.{sun,mercury,venus,earth,m
 V1.1: overview.experiment.launch; overview.experiment.spawn.extra-planet; overview.experiment.spawn.extra-star; overview.experiment.spawn.extra-blackhole. Selected-body intros can use overview.planet.extra-planet, overview.planet.extra-star, overview.planet.extra-blackhole.
 
 V1.2: overview.experiment.place; overview.experiment.collision; overview.experiment.scenario.solar; overview.experiment.scenario.empty; overview.experiment.scenario.binary.
+
+V2.0 active flow: overview.welcome, overview.planet.<id>, surface.{drop,jump,weigh}.{intro,observe,result}, orbit.{0,3}.{intro,aim,observe,result}. Recorded audio is still optional.

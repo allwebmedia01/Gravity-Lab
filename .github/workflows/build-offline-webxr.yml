@@ -15,7 +15,7 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v4
       - name: Test physics
-        run: npm test && node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js && node --check web-preview/solar-creative.js
+        run: npm test && node --check web-preview/lab.js && node --check web-preview/discovery-center.js && node --check web-preview/solar-overview.js && node --check web-preview/solar-experiment.js && node --check web-preview/solar-hud.js && node --check web-preview/solar-creative.js && node --check web-preview/cinematic-assets.js
       - name: Install Android build tools
         run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
       - name: Package offline content and build APK
@@ -25,7 +25,7 @@ jobs:
           B="$ANDROID_HOME/build-tools/34.0.0"
           J="$ANDROID_HOME/platforms/android-34/android.jar"
           mkdir -p out/classes out/dex out/assets/web
-          git ls-files -z web-preview/ | python3 -c 'import sys,pathlib,shutil; root=pathlib.Path("web-preview"); dst=pathlib.Path("out/assets/web"); allowed={".html",".js",".mjs",".css",".json",".jpg",".jpeg",".png",".webp",".svg",".mp3",".wav",".ogg",".ttf",".woff",".woff2",".wasm",".task",".txt",".ico",".stl"}; files=[pathlib.Path(x) for x in sys.stdin.buffer.read().decode().split("\0") if x]; [( (dst/p.relative_to(root)).parent.mkdir(parents=True,exist_ok=True),shutil.copyfile(p,dst/p.relative_to(root))) for p in files if p.suffix.lower() in allowed and not any(x.startswith(".") for x in p.relative_to(root).parts)]'
+          git ls-files -z web-preview/ | python3 -c 'import sys,pathlib,shutil; root=pathlib.Path("web-preview"); dst=pathlib.Path("out/assets/web"); allowed={".html",".js",".mjs",".css",".json",".jpg",".jpeg",".png",".webp",".svg",".mp3",".wav",".ogg",".ttf",".woff",".woff2",".wasm",".task",".txt",".ico",".stl",".glb"}; files=[pathlib.Path(x) for x in sys.stdin.buffer.read().decode().split("\0") if x]; [( (dst/p.relative_to(root)).parent.mkdir(parents=True,exist_ok=True),shutil.copyfile(p,dst/p.relative_to(root))) for p in files if p.suffix.lower() in allowed and not any(x.startswith(".") for x in p.relative_to(root).parts)]'
           test -s out/assets/web/index.html
           test -s out/assets/web/gravity-physics.js
           javac -encoding UTF-8 -source 8 -target 8 -classpath "$J" -d out/classes offline-android/*.java
@@ -35,21 +35,25 @@ jobs:
           (cd out && zip -q -0 -r base.apk assets)
           "$B/zipalign" -f 4 out/base.apk out/aligned.apk
           keytool -genkeypair -keystore out/test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Gravity Lab Test'
-          "$B/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/Gravity-Lab-Offline-V1.2.apk out/aligned.apk
-          "$B/apksigner" verify --verbose out/Gravity-Lab-Offline-V1.2.apk
-          "$B/aapt" dump badging out/Gravity-Lab-Offline-V1.2.apk
+          "$B/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/Gravity-Lab-Offline-V2.1.apk out/aligned.apk
+          "$B/apksigner" verify --verbose out/Gravity-Lab-Offline-V2.1.apk
+          "$B/aapt" dump badging out/Gravity-Lab-Offline-V2.1.apk
           python3 - <<'PY'
           import zipfile
-          with zipfile.ZipFile('out/Gravity-Lab-Offline-V1.2.apk') as z:
+          with zipfile.ZipFile('out/Gravity-Lab-Offline-V2.1.apk') as z:
               names=z.namelist()
               assert 'assets/web/index.html' in names
               assert 'assets/web/lab.js' in names
               assert 'assets/web/assets/bennu-nasa.stl' in names
+              assert 'assets/web/assets/nasa-astronaut.glb' in names
+              assert 'assets/web/assets/nasa-apollo-lunar-module.glb' in names
+              assert 'assets/web/assets/nasa-ingenuity.glb' in names
+              assert 'assets/web/assets/2k_earth_nightmap.jpg' in names
               assert all(z.getinfo(n).compress_type==0 for n in names if n.startswith('assets/web/') and not n.endswith('/'))
               print('Verified embedded web and uncompressed seekable assets')
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: Gravity-Lab-Offline-V1.2
-          path: out/Gravity-Lab-Offline-V1.2.apk
+          name: Gravity-Lab-Offline-V2.1
+          path: out/Gravity-Lab-Offline-V2.1.apk
           if-no-files-found: error
