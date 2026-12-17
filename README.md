@@ -66,3 +66,6 @@ Creative tab adds a single-star starting system, binary-star model and solar pre
 
 ## V2.1 visual polish
 Added NASA Ingenuity Mars Helicopter original GLB (SHA 62dbbac41bed72d2300b036fcfe7be6994d12622): https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Ingenuity%20Mars%20Helicopter ; static exhibit, not scale or flight simulation. Added Solar System Scope Earth night map (CC BY 4.0 https://www.solarsystemscope.com/textures/), mirrored unmodified at https://github.com/Whitebee7/solarsystem/blob/main/textures/2k_earth_nightmap.jpg (SHA 863be2c70cbaaf1bf7b14dd3ab52486afd0d3abe). Night lights fade at the terminator; local PMREM environment provides reflections for metallic surfaces. No new public gameplay systems. Browser smoke checks include all five activities. APK workflow remains manual-only. Quest performance and visual acceptance pending.
+
+## V2.2 Flight controls
+PC: physical WASD, Q/E vertical, arrow keys turn, 1–4 or +/- flight speed, Shift boost. Quest: left stick move, X/Y descend/ascend, right stick turn, A increases speed, right stick click decreases, B keeps menu/back. Four speed levels independent of simulation time. Hardware validation pending.
