@@ -23,6 +23,7 @@ export function cueKey(experience,kind,level,phase){
 // Populate only when recordings are available. No placeholder HTTP requests.
 export const VO_FILES=Object.freeze({});
 export function createNarrator({files=VO_FILES,emit=()=>{},makeAudio=path=>new Audio(path)}={}){
- let previous=null,audio=null;
- return {update(key){if(key===previous)return;previous=key;if(audio){audio.pause();audio=null}if(!key)return;emit(key);if(files[key]){try{audio=makeAudio(files[key]);Promise.resolve(audio.play()).catch(()=>{})}catch{audio=null}}}};
+ let previous=null,audio=null,pending=false,serial=0;
+ function play(){if(!previous||!files[previous])return false;if(audio)audio.pause();const attempt=++serial;pending=false;try{audio=makeAudio(files[previous]);Promise.resolve(audio.play()).catch(()=>{if(attempt===serial)pending=true})}catch{audio=null;pending=true}return true}
+ return {update(key){if(key===previous)return;serial++;if(audio){audio.pause();audio=null}pending=false;previous=key;if(!key)return;emit(key);if(files[key])play()},available(){return !!(previous&&files[previous])},replay:play,unlock(){if(pending)play()}};
 }
