@@ -20,3 +20,6 @@ body{background:#02050a}header{padding:20px 26px}.brand strong{font-size:19px;le
 
 /* V2.3 guided flow */
 #experimentMenu{background:#e2f6f3;color:#0b2230;border-color:#e2f6f3;font-weight:700}#dockActions button{white-space:nowrap}#panel .result-numbers{font-weight:700;color:#e2f6f3}body.scene-lab #sceneDock{max-width:min(760px,calc(100vw - 110px))}@media(max-width:650px){#sceneDock{max-width:calc(100vw - 70px)!important}#dockActions button{white-space:normal}.brand small{display:none}}
+
+/* V2.4 minimal VO-first surfaces */
+#dockText:empty,#dockActions:empty,#grip small[hidden],.simple-description:empty{display:none}body.dock-hidden #sceneDock{display:none}#sceneDock{gap:3px!important;padding:9px 14px!important}#dockTitle{font-size:16px!important}#panel{padding:15px}#panel h1{margin:0 0 9px;font-size:21px}.simple-row{margin:5px 0}.simple-row button{min-height:46px;font-size:16px}#info{font-size:12px}#flightControls .flightHint{display:none}body.scene-lab #menu{display:none}body.immersive #menu{display:none}

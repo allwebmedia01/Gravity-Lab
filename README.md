@@ -72,3 +72,6 @@ PC: physical WASD, Q/E vertical, arrow keys turn, 1–4 or +/- flight speed, Shi
 
 ## V2.3 Guided learning flow
 Solar overview remains the initial scene. Open the five independent experiments, choose/start, observe, replay or return to the list/home. PC header and VR panel share the flow; M opens the list, B returns home or toggles the overview menu. Brief prompts stay readable without audio. Thai VO recording cue sheet: web-preview/assets/vo/README.txt; map recorded files in VO_FILES. No voice recordings or automatic APK build.
+
+## V2.4 VO-first minimal UI
+Removes duplicated explanatory text, surface banners and repeated controls. Values remain at the physical stations, menu and start/replay/home controls stay visible. Brief selection/result labels are retained. VO cue sheet unchanged; audio recordings not yet provided.
