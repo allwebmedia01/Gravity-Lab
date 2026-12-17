@@ -69,3 +69,6 @@ Added NASA Ingenuity Mars Helicopter original GLB (SHA 62dbbac41bed72d2300b036fc
 
 ## V2.2 Flight controls
 PC: physical WASD, Q/E vertical, arrow keys turn, 1–4 or +/- flight speed, Shift boost. Quest: left stick move, X/Y descend/ascend, right stick turn, A increases speed, right stick click decreases, B keeps menu/back. Four speed levels independent of simulation time. Hardware validation pending.
+
+## V2.3 Guided learning flow
+Solar overview remains the initial scene. Open the five independent experiments, choose/start, observe, replay or return to the list/home. PC header and VR panel share the flow; M opens the list, B returns home or toggles the overview menu. Brief prompts stay readable without audio. Thai VO recording cue sheet: web-preview/assets/vo/README.txt; map recorded files in VO_FILES. No voice recordings or automatic APK build.
